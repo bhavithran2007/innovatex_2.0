@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InnovateX 2.0 – Online Hackathon</title>
+  <style>
+    /* --- same styles from your file kept unchanged --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body { background-color: #0a0a1a; color: white; overflow-x: hidden; }
+    .blur-element { position: absolute; border-radius: 50%; filter: blur(80px); z-index: -1; opacity: 0.6; }
+    #blur1 { top: 10%; left: 10%; width: 400px; height: 400px; background-color: #ff00ff; animation: float 10s ease-in-out infinite alternate; }
+    #blur2 { top: 50%; right: 10%; width: 300px; height: 300px; background-color: #00ffff; animation: float 14s ease-in-out infinite alternate-reverse; }
+    #blur3 { bottom: 10%; left: 30%; width: 350px; height: 350px; background-color: #7700ff; animation: float 12s ease-in-out infinite alternate; }
+    @keyframes float { 0% { transform: translate(0,0); } 100% { transform: translate(80px,80px); } }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    header { padding: 20px 0; position: relative; z-index: 1; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    nav { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.8rem; font-weight: 700; color: #fff; text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff, 0 0 30px #ff00ff; }
+    .logo span { color: #00ffff; text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 30px #00ffff; }
+    .nav-links { display: flex; gap: 30px; }
+    .nav-links a { color: #fff; text-decoration: none; font-size: 1rem; position: relative; padding: 5px 0; transition: all 0.3s; }
+    .nav-links a:after { content: ''; position: absolute; width: 0; height: 2px; bottom: 0; left: 0; background: linear-gradient(90deg,#ff00ff,#00ffff); transition: width 0.3s; }
+    .nav-links a:hover:after { width: 100%; }
+    .hero { min-height: 80vh; display: flex; align-items: center; position: relative; overflow: hidden; padding: 50px 0; }
+    .hero-content { max-width: 600px; position: relative; z-index: 1; }
+    .hero h1 { font-size: 3.5rem; margin-bottom: 20px; line-height: 1.2; text-shadow: 0 0 10px rgba(255,0,255,0.5); }
+    .hero p { font-size: 1.2rem; margin-bottom: 30px; line-height: 1.6; color: rgba(255,255,255,0.8); }
+    .cta-button { display: inline-block; padding: 15px 30px; background: linear-gradient(90deg,#ff00ff,#00ffff); border: none; border-radius: 30px; color: white; font-weight: bold; font-size: 1.1rem; text-decoration: none; cursor: pointer; transition: all 0.3s; box-shadow: 0 0 20px rgba(255,0,255,0.5); }
+    .cta-button:hover { transform: translateY(-5px); box-shadow: 0 0 30px rgba(255,0,255,0.8); }
+    .event-details { padding: 100px 0; position: relative; }
+    .section-title { font-size: 2.5rem; margin-bottom: 50px; text-align: center; position: relative; text-shadow: 0 0 10px rgba(0,255,255,0.5); }
+    .section-title:after { content: ''; position: absolute; width: 100px; height: 3px; background: linear-gradient(90deg,#ff00ff,#00ffff); bottom: -10px; left: 50%; transform: translateX(-50%); }
+    .details-card { background: rgba(15,15,40,0.6); border-radius: 20px; padding: 40px; margin-bottom: 50px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 0 30px rgba(0,255,255,0.2); }
+    .details-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 30px; margin-bottom: 40px; }
+    .detail-item { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .detail-icon { font-size: 2.5rem; margin-bottom: 15px; color: #00ffff; text-shadow: 0 0 10px rgba(0,255,255,0.8); }
+    .detail-item h3 { margin-bottom: 10px; font-size: 1.3rem; }
+    .schedule { padding: 80px 0; }
+    .day-card { background: rgba(15,15,40,0.6); border-radius: 20px; padding: 30px; margin-bottom: 30px; transition: all 0.3s; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 0 20px rgba(255,0,255,0.2); }
+    .day-card:hover { transform: translateY(-10px); box-shadow: 0 0 30px rgba(255,0,255,0.4); }
+    .day-card h3 { font-size: 1.8rem; margin-bottom: 20px; color: #00ffff; text-shadow: 0 0 10px rgba(0,255,255,0.5); }
+    .day-card p { font-size: 1.1rem; line-height: 1.6; margin-bottom: 15px; }
+    .registration { padding: 100px 0; position: relative; }
+    .contact { padding: 80px 0; background: rgba(10,10,30,0.8); position: relative; }
+    .contact-info { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 40px; }
+    .contact-card { background: rgba(15,15,40,0.6); border-radius: 15px; padding: 25px; text-align: center; transition: all 0.3s; border: 1px solid rgba(255,255,255,0.1); }
+    .contact-card:hover { transform: translateY(-5px); box-shadow: 0 0 20px rgba(0,255,255,0.4); }
+    .contact-icon { font-size: 2rem; color: #ff00ff; margin-bottom: 15px; text-shadow: 0 0 10px rgba(255,0,255,0.5); }
+    .contact-card h3 { margin-bottom: 15px; font-size: 1.3rem; }
+    .contact-card p { color: rgba(255,255,255,0.8); }
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.5rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Blur Elements -->
+  <div class="blur-element" id="blur1"></div>
+  <div class="blur-element" id="blur2"></div>
+  <div class="blur-element" id="blur3"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">INNOVA<span>TEX 2.0</span></div>
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#details">Details</a>
+          <a href="#schedule">Schedule</a>
+          <a href="https://forms.gle/18TxTM7eZF6pGzq88">Register</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Welcome to InnovateX 2.0 🚀</h1>
+        <p>An exciting full-online Hackathon organized by <b>E-Green Club</b>!  
+        Bring your ideas, build prototypes, and compete for prizes + internship opportunities at <b>Quantumard Technologies</b>.</p>
+        <a href="https://forms.gle/18TxTM7eZF6pGzq88" class="cta-button">Register Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Event Details -->
+  <section class="event-details" id="details">
+    <div class="container">
+      <h2 class="section-title">Event Details</h2>
+      <div class="details-card">
+        <div class="details-grid">
+          <div class="detail-item">
+            <div class="detail-icon">📅</div>
+            <h3>Registration Opens</h3>
+            <p>19th September</p>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon">🚀</div>
+            <h3>Hackathon Starts</h3>
+            <p>24rd September</p>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon">👥</div>
+            <h3>Team Size</h3>
+            <p>2 – 5 members</p>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon">💰</div>
+            <h3>Fee</h3>
+            <p>₹49 per participant</p>
+          </div>
+        </div>
+        <div class="detail-item" style="text-align: center; margin-top: 30px;">
+          <h3 style="color: #ff00ff; text-shadow: 0 0 10px rgba(255,0,255,0.5);">Top 3 Teams: Free Internship @ Quantumard Technologies + Prizes & Certificates</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schedule -->
+  <section class="schedule" id="schedule">
+    <div class="container">
+      <h2 class="section-title">Event Flow</h2>
+      <div class="day-card">
+        <h3>Registration Phase</h3>
+        <p>Open from 19th September. Build your team (2–5 members) and register with ₹49 per participant.</p>
+      </div>
+      <div class="day-card">
+        <h3>Hackathon Kickoff</h3>
+        <p>Starts 24rd September. Work with your team online to innovate and solve challenges.</p>
+      </div>
+      <div class="day-card">
+        <h3>Evaluation & Results</h3>
+        <p>Top 3 winning teams will receive internship opportunities at Quantumard Technologies, prizes, and certificates.  
+        Participation certificate for everyone.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Registration -->
+  <section class="registration" id="register">
+    <div class="container" style="text-align:center;">
+      <a href="https://forms.gle/18TxTM7eZF6pGzq88" class="cta-button">Register Now</a>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact Us</h2>
+      <div class="contact-info">
+        <div class="contact-card">
+          <div class="contact-icon">👤</div>
+          <h3>Bhavithran</h3>
+          <p>+91 9600428983</p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">✉️</div>
+          <h3>Email</h3>
+          <p>bhavithran.24bcy10023@vitbhopal.ac.in</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
